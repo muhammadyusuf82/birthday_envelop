@@ -1,0 +1,183 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Happy Birthday</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600&display=swap">
+<style>
+/* Layout: one centred stage over a night sky: lock -> envelope -> candles + letter */
+:root{color-scheme:dark;--night:#1b0f2e;--plum:#3d1c4f;--rose:#ff8fb1;--gold:#ffd27a;--paper:#fff6ec;--ink:#4a2340;--text:#fdeef6;
+--script:'Great Vibes',cursive;--serif:'Cormorant Garamond',Georgia,serif;--ui:'Nunito',system-ui,sans-serif}
+html{height:100%;background:var(--night)}
+body{margin:0;min-height:100%;color:var(--text);font-family:var(--ui);background:radial-gradient(ellipse at 50% 110%,#7a2f62 0,var(--plum) 35%,var(--night) 75%) fixed var(--night);overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:0}#fx{z-index:3}
+main{position:relative;z-index:1;box-sizing:border-box;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{width:min(100%,560px);animation:rise 1s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+h1{font:400 clamp(2.8rem,13vw,4.6rem)/1.15 var(--script);margin:0 0 8px;color:var(--gold);text-shadow:0 0 28px #ffb36b66}
+p.hint{margin:0 0 24px;opacity:.85}
+.dots{display:flex;justify-content:center;gap:18px;margin-bottom:12px}
+.dots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--rose);transition:.2s}
+.dots i.on{background:var(--rose);box-shadow:0 0 14px var(--rose);transform:scale(1.2)}
+#msg{min-height:1.5em;margin:0 0 12px;color:var(--rose)}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center}
+button{font:600 1.5rem var(--ui);color:var(--text);cursor:pointer;border:1px solid #ffffff33;background:#ffffff12;border-radius:50%;height:72px;transition:transform .12s,background .2s}
+button:hover{background:#ffffff26}button:active{transform:scale(.92)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pad .zero{grid-column:2}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+
+#envelope{position:relative;width:min(86vw,340px);height:220px;margin:60px auto 28px;perspective:900px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+#envelope div{position:absolute;inset:0;border-radius:10px}
+.back{background:#c9557f}
+.note{top:14px!important;left:18px!important;right:18px!important;bottom:14px!important;background:var(--paper);transition:transform .9s .6s ease;z-index:1;color:var(--ink);font:400 2rem/190px var(--script)}
+.front{background:linear-gradient(#ef7fa5,#e06c95);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:2;filter:brightness(1.02)}
+.flap{background:#f59ab8;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .7s ease,z-index 0s .35s;z-index:3}
+.seal{position:absolute;left:50%;top:56%;translate:-50% -50%;z-index:4;width:74px;height:74px;font:400 2rem var(--script);background:radial-gradient(circle at 35% 30%,#ffe3a8,#d99a3d);color:#6b3510;border:0;transition:opacity .3s}
+.seal:hover{background:radial-gradient(circle at 35% 30%,#fff0c8,#e6a845)}
+#envelope:hover,#envelope.open{animation:none}
+.open .flap{transform:rotateX(180deg);z-index:0!important}
+.open .note{transform:translateY(-110px)}
+.open .seal{opacity:0;pointer-events:none}
+
+.candles{display:flex;justify-content:center;align-items:flex-end;gap:min(1.6vw,11px);height:64px;margin-bottom:20px}
+.candles b{position:relative;width:min(2.2vw,8px);height:34px;border-radius:2px;background:repeating-linear-gradient(135deg,var(--paper) 0 4px,var(--rose) 4px 8px)}
+.candles b:nth-child(even){height:42px}
+.candles b::after{content:"";position:absolute;left:50%;bottom:100%;width:9px;height:15px;translate:-50% -2px;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff,var(--gold) 45%,#ff7a3d);box-shadow:0 0 14px 4px #ffb34788;opacity:0;scale:0;transition:.4s}
+.candles b.lit::after{opacity:1;scale:1;animation:flicker .5s infinite alternate}
+@keyframes flicker{to{transform:skewX(5deg) scaleY(1.12)}}
+article{background:var(--paper);color:var(--ink);border-radius:6px;padding:32px clamp(20px,6vw,48px) 36px;box-shadow:0 24px 70px #0008,0 0 0 8px #fff6ec22;text-align:left}
+article h1{color:#c2406f;text-shadow:none;text-align:center;margin-bottom:18px}
+#text{font:500 clamp(1.3rem,5.4vw,1.55rem)/1.6 var(--serif);margin:0}
+#text span{opacity:0;transition:opacity .7s}#text span.v{opacity:1}
+.sign{font:400 2rem var(--script);text-align:right;color:#c2406f;margin:22px 0 0;opacity:0;transition:opacity 1.2s}.sign.v{opacity:1}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.actions button{height:auto;border-radius:99px;font-size:1rem;padding:12px 22px}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<canvas id="sky"></canvas><canvas id="fx"></canvas>
+<main>
+  <section id="lock">
+    <h1>A little surprise</h1>
+    <p class="hint">Enter your secret code to open it</p>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <p id="msg" role="status"></p>
+    <div class="pad" id="pad"></div>
+  </section>
+
+  <section id="gift" hidden>
+    <h1>Something for you</h1>
+    <p class="hint">Tap the seal</p>
+    <div id="envelope"><div class="back"></div><div class="note">For you</div><div class="front"></div><div class="flap"></div><button class="seal" id="seal" aria-label="Open the envelope">19</button></div>
+  </section>
+
+  <section id="letter" hidden>
+    <div class="candles" id="candles" aria-label="19 candles"></div>
+    <article>
+      <h1>Happy Birthday</h1>
+      <p id="text">It’s already been 19 years that you’ve been brightening up this world. Today I sincerely wish you all the happiness and joy in the world. Even if I may be absent sometimes, my heart will always lead me towards you. May all of your dreams come true, and may you always have your parents’ blessing.</p>
+      <p class="sign" id="sign">With all my heart, M.</p>
+    </article>
+    <div class="actions">
+      <button id="blow">Make a wish and blow the candles</button>
+      <button id="music">Play the birthday tune</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const CODE='2911', $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let typed='', busy=false;
+
+/* keypad */
+[1,2,3,4,5,6,7,8,9,0].forEach(n=>{const b=document.createElement('button');b.textContent=n;if(n===0)b.className='zero';b.onclick=()=>press(String(n));$('pad').append(b)});
+addEventListener('keydown',e=>{if($('lock').hidden)return;if(/^\d$/.test(e.key))press(e.key);if(e.key==='Backspace'&&!busy){typed=typed.slice(0,-1);dots()}});
+function dots(){[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<typed.length))}
+function press(n){
+  if(busy||typed.length>=4)return;
+  typed+=n;dots();$('msg').textContent='';
+  if(typed.length<4)return;
+  busy=true;
+  setTimeout(()=>{
+    if(typed===CODE){show('gift');burst(innerWidth/2,innerHeight/2)}
+    else{$('msg').textContent='Not quite. Try again.';$('dots').classList.add('shake');setTimeout(()=>{$('dots').classList.remove('shake');typed='';dots();busy=false},500)}
+  },250);
+}
+function show(id){['lock','gift','letter'].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)}
+
+/* candles and letter */
+for(let i=0;i<19;i++)$('candles').append(document.createElement('b'));
+const flames=[...$('candles').children];
+const light=on=>flames.forEach((c,i)=>setTimeout(()=>c.classList.toggle('lit',on),i*(on?110:45)));
+const words=$('text').textContent.split(' ');
+$('text').innerHTML=words.map(w=>`<span>${w} </span>`).join('');
+
+$('seal').onclick=()=>{
+  $('seal').disabled=true;$('envelope').classList.add('open');
+  setTimeout(()=>{
+    show('letter');light(true);fireworks(6);
+    const s=[...$('text').children];
+    s.forEach((w,i)=>setTimeout(()=>w.classList.add('v'),900+i*190));
+    setTimeout(()=>$('sign').classList.add('v'),1100+s.length*190);
+  },calm?100:1800);
+};
+let lit=true;
+$('blow').onclick=()=>{
+  lit=!lit;light(lit);
+  $('blow').textContent=lit?'Make a wish and blow the candles':'Light the candles again';
+  if(!lit)setTimeout(()=>fireworks(8),900);
+};
+
+/* tune: "Happy Birthday to You" (public domain), synthesised */
+let ac, playing=false;
+$('music').onclick=()=>{
+  if(playing)return;playing=true;
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  const f={G:392,A:440,B:493.9,C:523.3,D:587.3,E:659.3,F:698.5,H:784};
+  let t=ac.currentTime+.1;
+  'G.75 G.25 A1 G1 C1 B2 G.75 G.25 A1 G1 D1 C2 G.75 G.25 H1 E1 C1 B1 A2 F.75 F.25 E1 C1 D1 C2'.split(' ').forEach(x=>{
+    const d=+x.slice(1)*.5,o=ac.createOscillator(),g=ac.createGain();
+    o.type='triangle';o.frequency.value=f[x[0]];
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d*1.3);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*1.4);t+=d;
+  });
+  setTimeout(()=>playing=false,(t-ac.currentTime)*1000);
+};
+
+/* sky: stars and falling petals; fx: fireworks */
+const sky=$('sky').getContext('2d'), fx=$('fx').getContext('2d');
+let W,H,stars,petals,sparks=[];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function size(){
+  const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  [sky,fx].forEach(c=>{c.canvas.width=W*r;c.canvas.height=H*r;c.setTransform(r,0,0,r,0,0)});
+  stars=Array.from({length:90},()=>({x:rnd(0,W),y:rnd(0,H),r:rnd(.4,1.6),p:rnd(0,7)}));
+  petals=Array.from({length:calm?0:28},()=>({x:rnd(0,W),y:rnd(0,H),s:rnd(4,9),v:rnd(.3,1),a:rnd(0,7)}));
+}
+addEventListener('resize',size);size();
+function burst(x,y){
+  if(calm)return;
+  const hue=[340,40,285,15][Math.floor(rnd(0,4))];
+  for(let i=0;i<70;i++){const a=rnd(0,Math.PI*2),v=rnd(1,6);sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:`hsl(${hue+rnd(-15,15)} 100% ${rnd(62,85)}%)`})}
+}
+function fireworks(n){for(let i=0;i<n;i++)setTimeout(()=>burst(rnd(W*.1,W*.9),rnd(H*.08,H*.55)),i*420)}
+(function loop(t){
+  sky.clearRect(0,0,W,H);fx.clearRect(0,0,W,H);
+  sky.fillStyle='#fff';
+  stars.forEach(s=>{sky.globalAlpha=calm?.6:.35+.35*Math.sin(t/700+s.p);sky.beginPath();sky.arc(s.x,s.y,s.r,0,7);sky.fill()});
+  sky.globalAlpha=.55;sky.fillStyle='#ff9fbd';
+  petals.forEach(p=>{p.y+=p.v;p.a+=.015;p.x+=Math.sin(p.a)*.7;if(p.y>H+12){p.y=-12;p.x=rnd(0,W)}
+    sky.beginPath();sky.ellipse(p.x,p.y,p.s,p.s*.55,p.a,0,7);sky.fill()});
+  sky.globalAlpha=1;
+  sparks=sparks.filter(s=>s.l>0);
+  sparks.forEach(s=>{s.x+=s.vx;s.y+=s.vy;s.vx*=.97;s.vy=s.vy*.97+.05;s.l-=.012;fx.globalAlpha=Math.max(s.l,0);fx.fillStyle=s.c;fx.beginPath();fx.arc(s.x,s.y,2.3,0,7);fx.fill()});
+  requestAnimationFrame(loop);
+})(0);
+</script>
+
+</body></html>
